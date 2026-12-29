@@ -176,6 +176,66 @@ export const themePreferenceRecord = {
 
 export const destinationMethods = ['attachments-folder', 'colocate', 'default-folder'] as const
 
+/**
+ * Tools shown in the main toolbar, in settings-list order. The ids match
+ * tldraw's DefaultToolbarContent plus the plugin's lasso select tool.
+ */
+export const TOOLBAR_TOOLS = [
+	{ id: 'select', label: 'Select' },
+	{ id: 'hand', label: 'Hand' },
+	{ id: 'draw', label: 'Draw' },
+	{ id: 'eraser', label: 'Eraser' },
+	{ id: 'arrow', label: 'Arrow' },
+	{ id: 'text', label: 'Text' },
+	{ id: 'note', label: 'Note' },
+	{ id: 'asset', label: 'Asset' },
+	{ id: 'rectangle', label: 'Rectangle' },
+	{ id: 'ellipse', label: 'Ellipse' },
+	{ id: 'triangle', label: 'Triangle' },
+	{ id: 'diamond', label: 'Diamond' },
+	{ id: 'hexagon', label: 'Hexagon' },
+	{ id: 'oval', label: 'Oval' },
+	{ id: 'rhombus', label: 'Rhombus' },
+	{ id: 'star', label: 'Star' },
+	{ id: 'cloud', label: 'Cloud' },
+	{ id: 'heart', label: 'Heart' },
+	{ id: 'x-box', label: 'X-box' },
+	{ id: 'check-box', label: 'Check-box' },
+	{ id: 'arrow-left', label: 'Arrow left' },
+	{ id: 'arrow-up', label: 'Arrow up' },
+	{ id: 'arrow-down', label: 'Arrow down' },
+	{ id: 'arrow-right', label: 'Arrow right' },
+	{ id: 'line', label: 'Line' },
+	{ id: 'highlight', label: 'Highlight' },
+	{ id: 'laser', label: 'Laser' },
+	{ id: 'frame', label: 'Frame' },
+	{ id: 'lasso-select', label: 'Lasso select' },
+] as const
+
+/** Height of one vertical toolbar item (40px button + gap), in px. */
+export const TOOLBAR_ITEM_PX = 44
+
+/**
+ * Overflow sizing for the vertical toolbar, derived from the number of
+ * enabled tools. tldraw's DefaultToolbar defaults (4–8 items over
+ * 310–470px) are tuned for the full tool list in a horizontal bar; with
+ * most tools disabled they leave a one-item overflow whose only item is
+ * the last visible tool, so that tool appears twice (main bar and
+ * overflow menu). Scaling the item count range to the enabled count —
+ * one item per TOOLBAR_ITEM_PX — shows every enabled tool that fits
+ * without creating that duplicate, and keeps overflow behaviour for
+ * long tool lists in short panes.
+ */
+export function getVerticalToolbarSizing(enabledToolCount: number) {
+	if (enabledToolCount <= 0) return {}
+	return {
+		minItems: 1,
+		maxItems: enabledToolCount,
+		minSizePx: TOOLBAR_ITEM_PX,
+		maxSizePx: TOOLBAR_ITEM_PX * enabledToolCount,
+	}
+}
+
 export const destinationMethodsRecord = {
 	colocate: 'Colocate file',
 	'default-folder': 'Use default folder',
