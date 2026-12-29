@@ -2,6 +2,7 @@ import React, { useCallback } from 'react'
 import useSettingsManager from 'src/plugin/app/hooks/useSettingsManager'
 import useUserPluginSettings from 'src/plugin/app/hooks/useUserPluginSettings'
 import { defaultTldrawOptions } from 'tldraw'
+import { TOOLBAR_TOOLS } from 'src/plugin/settings/constants'
 import CameraOptionsSettings from './CameraOptionsSettings'
 import { Group, Setting } from '@obsidian-plugin-toolkit/react/components/setting/group'
 import { Dropdown, Text, ExtraButton, Toggle } from '@obsidian-plugin-toolkit/react/components'
@@ -158,38 +159,6 @@ function ClipboardOptionsGroup() {
 		</>
 	)
 }
-
-const TOOLBAR_TOOLS = [
-	{ id: 'select', label: 'Select' },
-	{ id: 'hand', label: 'Hand' },
-	{ id: 'draw', label: 'Draw' },
-	{ id: 'eraser', label: 'Eraser' },
-	{ id: 'arrow', label: 'Arrow' },
-	{ id: 'text', label: 'Text' },
-	{ id: 'note', label: 'Note' },
-	{ id: 'asset', label: 'Asset' },
-	{ id: 'rectangle', label: 'Rectangle' },
-	{ id: 'ellipse', label: 'Ellipse' },
-	{ id: 'triangle', label: 'Triangle' },
-	{ id: 'diamond', label: 'Diamond' },
-	{ id: 'hexagon', label: 'Hexagon' },
-	{ id: 'oval', label: 'Oval' },
-	{ id: 'rhombus', label: 'Rhombus' },
-	{ id: 'star', label: 'Star' },
-	{ id: 'cloud', label: 'Cloud' },
-	{ id: 'heart', label: 'Heart' },
-	{ id: 'x-box', label: 'X-box' },
-	{ id: 'check-box', label: 'Check-box' },
-	{ id: 'arrow-left', label: 'Arrow left' },
-	{ id: 'arrow-up', label: 'Arrow up' },
-	{ id: 'arrow-down', label: 'Arrow down' },
-	{ id: 'arrow-right', label: 'Arrow right' },
-	{ id: 'line', label: 'Line' },
-	{ id: 'highlight', label: 'Highlight' },
-	{ id: 'laser', label: 'Laser' },
-	{ id: 'frame', label: 'Frame' },
-	{ id: 'lasso-select', label: 'Lasso select' },
-] as const
 
 function ToolbarOptionsGroup() {
 	const settingsManager = useSettingsManager()
