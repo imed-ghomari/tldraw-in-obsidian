@@ -128,6 +128,12 @@ export interface TldrawPluginSettings extends LegacyFileDestinationSettings {
 		 * shortcuts. Undefined means no tools are hidden.
 		 */
 		disabledToolbarTools?: string[]
+		/**
+		 * Force the compact (mobile) layout on desktop, via tldraw's
+		 * `forceMobile` prop. Useful in narrow panes and sidebars.
+		 * Applies when a drawing is opened.
+		 */
+		forceMobile?: boolean
 	}
 	/**
 	 * Options that apply to the editor camera

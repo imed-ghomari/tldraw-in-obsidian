@@ -112,6 +112,19 @@ describe('UserSettingsManager update methods', () => {
 		expect(manager.settings.tldrawOptions?.disabledToolbarTools).toEqual(['text'])
 	})
 
+	it('updateForceMobile saves the forceMobile option', async () => {
+		const plugin = createFakePlugin({})
+		const manager = new UserSettingsManager(plugin)
+		await manager.loadSettings()
+
+		await manager.updateForceMobile(true)
+		expect(manager.settings.tldrawOptions?.forceMobile).toBe(true)
+		expect(plugin.saveSettings).toHaveBeenCalled()
+
+		await manager.updateForceMobile(undefined)
+		expect(manager.settings.tldrawOptions?.forceMobile).toBeUndefined()
+	})
+
 	it('updateSettings persists before notifying subscribers', async () => {
 		const plugin = createFakePlugin({})
 		const manager = new UserSettingsManager(plugin)

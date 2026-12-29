@@ -174,6 +174,19 @@ export default class UserSettingsManager {
 		await this.updateSettings(this.#settings)
 	}
 
+	async updateForceMobile(forceMobile: UserTldrawOptions['forceMobile']) {
+		let tldrawOptions = this.#settings.tldrawOptions
+		if (forceMobile === tldrawOptions?.forceMobile) return
+		if (forceMobile === undefined) {
+			delete tldrawOptions?.forceMobile
+		} else {
+			if (!tldrawOptions) tldrawOptions = {}
+			tldrawOptions.forceMobile = forceMobile
+		}
+		this.#settings.tldrawOptions = Object.assign({}, tldrawOptions)
+		await this.updateSettings(this.#settings)
+	}
+
 	async updateToolbarToolEnabled(toolId: string, enabled: boolean) {
 		const disabledToolbarTools = this.#settings.tldrawOptions?.disabledToolbarTools ?? []
 		const isDisabled = disabledToolbarTools.includes(toolId)
