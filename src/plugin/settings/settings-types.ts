@@ -134,6 +134,13 @@ export interface TldrawPluginSettings extends LegacyFileDestinationSettings {
 		 * Applies when a drawing is opened.
 		 */
 		forceMobile?: boolean
+		/**
+		 * Base stroke width applied to the editor's default theme
+		 * (`TLTheme.strokeWidth`, tldraw default 2). Every shape's stroke
+		 * width is derived by multiplying this value, so lower values make
+		 * all strokes thinner. Undefined leaves the tldraw default untouched.
+		 */
+		strokeWidth?: number
 	}
 	/**
 	 * Options that apply to the editor camera
