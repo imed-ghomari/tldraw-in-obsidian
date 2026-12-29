@@ -28,6 +28,26 @@ const DEFAULT_CAMERA_STEPS = [0.1, 0.25, 0.5, 1, 2, 4, 8]
 export const PLUGIN_ACTION_TOGGLE_ZOOM_LOCK = 'toggle-zoom-lock'
 export const CREATE_PAGE_ACTION = 'create-page'
 
+/**
+ * Removes the toolbar tools the user disabled in settings from a UI tools
+ * map. Deleting a tool also removes its keyboard shortcut and dialog entry,
+ * per https://tldraw.dev/examples/remove-tool
+ *
+ * Applied by main file views, whose own `tools` override replaces this
+ * plugin-level one (see the merge in TldrawApp), so embeds are unaffected.
+ */
+export function applyDisabledToolbarTools<T extends Record<string, unknown>>(
+	plugin: TldrawPlugin,
+	tools: T
+): T {
+	const disabledToolbarTools =
+		plugin.settingsManager?.settings.tldrawOptions?.disabledToolbarTools ?? []
+	for (const toolId of disabledToolbarTools) {
+		delete tools[toolId]
+	}
+	return tools
+}
+
 export function uiOverrides(plugin: TldrawPlugin, trackEvent: TLUiEventContextType): TLUiOverrides {
 	return {
 		actions: (editor, actions, { msg, addToast, paste }) => {

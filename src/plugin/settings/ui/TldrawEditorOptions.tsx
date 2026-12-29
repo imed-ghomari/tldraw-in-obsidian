@@ -4,7 +4,7 @@ import useUserPluginSettings from 'src/plugin/app/hooks/useUserPluginSettings'
 import { defaultTldrawOptions } from 'tldraw'
 import CameraOptionsSettings from './CameraOptionsSettings'
 import { Group, Setting } from '@obsidian-plugin-toolkit/react/components/setting/group'
-import { Text, ExtraButton, Toggle } from '@obsidian-plugin-toolkit/react/components'
+import { Dropdown, Text, ExtraButton, Toggle } from '@obsidian-plugin-toolkit/react/components'
 
 function TldrawEditorOptionsGroup() {
 	const settingsManager = useSettingsManager()
@@ -111,6 +111,92 @@ function ClipboardOptionsGroup() {
 	)
 }
 
+const TOOLBAR_TOOLS = [
+	{ id: 'select', label: 'Select' },
+	{ id: 'hand', label: 'Hand' },
+	{ id: 'draw', label: 'Draw' },
+	{ id: 'eraser', label: 'Eraser' },
+	{ id: 'arrow', label: 'Arrow' },
+	{ id: 'text', label: 'Text' },
+	{ id: 'note', label: 'Note' },
+	{ id: 'asset', label: 'Asset' },
+	{ id: 'rectangle', label: 'Rectangle' },
+	{ id: 'ellipse', label: 'Ellipse' },
+	{ id: 'triangle', label: 'Triangle' },
+	{ id: 'diamond', label: 'Diamond' },
+	{ id: 'hexagon', label: 'Hexagon' },
+	{ id: 'oval', label: 'Oval' },
+	{ id: 'rhombus', label: 'Rhombus' },
+	{ id: 'star', label: 'Star' },
+	{ id: 'cloud', label: 'Cloud' },
+	{ id: 'heart', label: 'Heart' },
+	{ id: 'x-box', label: 'X-box' },
+	{ id: 'check-box', label: 'Check-box' },
+	{ id: 'arrow-left', label: 'Arrow left' },
+	{ id: 'arrow-up', label: 'Arrow up' },
+	{ id: 'arrow-down', label: 'Arrow down' },
+	{ id: 'arrow-right', label: 'Arrow right' },
+	{ id: 'line', label: 'Line' },
+	{ id: 'highlight', label: 'Highlight' },
+	{ id: 'laser', label: 'Laser' },
+	{ id: 'frame', label: 'Frame' },
+	{ id: 'lasso-select', label: 'Lasso select' },
+] as const
+
+function ToolbarOptionsGroup() {
+	const settingsManager = useSettingsManager()
+	const settings = useUserPluginSettings(settingsManager)
+	const disabledToolbarTools = settings.tldrawOptions?.disabledToolbarTools ?? []
+
+	const onToolbarOrientationChange = useCallback(
+		async (value: string) => {
+			if (value !== 'horizontal' && value !== 'vertical') return
+			await settingsManager.updateToolbarOrientation(value)
+		},
+		[settingsManager]
+	)
+
+	const onToolEnabledChange = useCallback(
+		(toolId: string) =>
+			async (enabled: boolean) => {
+				await settingsManager.updateToolbarToolEnabled(toolId, enabled)
+			},
+		[settingsManager]
+	)
+
+	return (
+		<>
+			<Setting
+				slots={{
+					name: 'Toolbar orientation',
+					desc: 'Whether the toolbar is horizontal or vertical. Changes to which tools are shown apply when a drawing is opened.',
+					control: (
+						<Dropdown
+							options={{ horizontal: 'Horizontal', vertical: 'Vertical' }}
+							value={settings.tldrawOptions?.toolbarOrientation ?? 'horizontal'}
+							onChange={onToolbarOrientationChange}
+						/>
+					),
+				}}
+			/>
+			{TOOLBAR_TOOLS.map((tool) => (
+				<Setting
+					key={tool.id}
+					slots={{
+						name: tool.label,
+						control: (
+							<Toggle
+								value={!disabledToolbarTools.includes(tool.id)}
+								onChange={onToolEnabledChange(tool.id)}
+							/>
+						),
+					}}
+				/>
+			))}
+		</>
+	)
+}
+
 export default function TldrawEditorOptions() {
 	return (
 		<>
@@ -119,6 +205,9 @@ export default function TldrawEditorOptions() {
 			</Group>
 			<Group heading='Pointer options'>
 				<TldrawEditorOptionsGroup />
+			</Group>
+			<Group heading='Toolbar options'>
+				<ToolbarOptionsGroup />
 			</Group>
 			<Group heading='Camera options'>
 				<CameraOptionsSettings />

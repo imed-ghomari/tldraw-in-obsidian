@@ -92,6 +92,26 @@ describe('UserSettingsManager update methods', () => {
 		expect(saved).toBe(true)
 	})
 
+	it('updateToolbarOrientation and updateToolbarToolEnabled save toolbar options', async () => {
+		const plugin = createFakePlugin({})
+		const manager = new UserSettingsManager(plugin)
+		await manager.loadSettings()
+
+		await manager.updateToolbarOrientation('vertical')
+		expect(manager.settings.tldrawOptions?.toolbarOrientation).toBe('vertical')
+		expect(plugin.saveSettings).toHaveBeenCalled()
+
+		await manager.updateToolbarToolEnabled('draw', false)
+		expect(manager.settings.tldrawOptions?.disabledToolbarTools).toEqual(['draw'])
+
+		await manager.updateToolbarToolEnabled('text', false)
+		expect(manager.settings.tldrawOptions?.disabledToolbarTools).toEqual(['draw', 'text'])
+
+		// Re-enabling a tool removes it from the disabled list.
+		await manager.updateToolbarToolEnabled('draw', true)
+		expect(manager.settings.tldrawOptions?.disabledToolbarTools).toEqual(['text'])
+	})
+
 	it('updateSettings persists before notifying subscribers', async () => {
 		const plugin = createFakePlugin({})
 		const manager = new UserSettingsManager(plugin)

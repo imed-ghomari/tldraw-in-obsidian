@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { Editor, TLUiActionsContextType } from 'tldraw'
 import type TldrawPlugin from 'src/plugin/TldrawPlugin'
 import { downloadBlob } from 'src/plugin/actions/file'
-import { uiOverrides } from 'src/plugin/actions/ui-overrides'
+import { applyDisabledToolbarTools, uiOverrides } from 'src/plugin/actions/ui-overrides'
 
 vi.mock('src/plugin/actions/file', () => ({
 	downloadBlob: vi.fn(async () => undefined),
@@ -29,6 +29,34 @@ function buildActions(trackEvent: ReturnType<typeof vi.fn>, shapeIds: string[]) 
 	} as never)
 	return { actions, editor, blob, plugin }
 }
+
+describe('applyDisabledToolbarTools', () => {
+	it('removes disabled toolbar tools and keeps the rest', () => {
+		const plugin = {
+			settingsManager: {
+				settings: { tldrawOptions: { disabledToolbarTools: ['text', 'draw'] } },
+			},
+		} as unknown as TldrawPlugin
+		const tools = applyDisabledToolbarTools(plugin, {
+			select: { id: 'select' },
+			draw: { id: 'draw' },
+			text: { id: 'text' },
+			'lasso-select': { id: 'lasso-select' },
+		})
+		expect(tools.select).toBeDefined()
+		expect(tools['lasso-select']).toBeDefined()
+		expect(tools.draw).toBeUndefined()
+		expect(tools.text).toBeUndefined()
+	})
+
+	it('keeps all tools when none are disabled', () => {
+		const plugin = {
+			settingsManager: { settings: { tldrawOptions: {} } },
+		} as unknown as TldrawPlugin
+		const tools = applyDisabledToolbarTools(plugin, { draw: { id: 'draw' } })
+		expect(tools.draw).toBeDefined()
+	})
+})
 
 describe('uiOverrides export-all-as actions', () => {
 	it('reports the export to the provided event handler and downloads the image', async () => {

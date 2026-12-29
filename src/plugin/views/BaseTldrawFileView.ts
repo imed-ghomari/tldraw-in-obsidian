@@ -1,6 +1,7 @@
 import { FileView, TFile } from 'obsidian'
 import { Root } from 'react-dom/client'
 import InFrontOfTheCanvas from 'src/plugin/app/components/InFrontOfTheCanvas'
+import { applyDisabledToolbarTools } from 'src/plugin/actions/ui-overrides'
 import PluginToolbar from 'src/plugin/app/components/PluginToolbar'
 import {
 	createRootAndRenderTldrawApp,
@@ -195,7 +196,7 @@ export abstract class BaseTldrawFileView<View extends FileView = FileView> {
 			overlayUtils: [LassoOverlayUtil],
 			uiOverrides: {
 				tools: (editor, tools) => {
-					return {
+					return applyDisabledToolbarTools(this.plugin, {
 						...tools,
 						[LassoSelectTool.id]: {
 							id: LassoSelectTool.id,
@@ -206,7 +207,7 @@ export abstract class BaseTldrawFileView<View extends FileView = FileView> {
 								editor.setCurrentTool(LassoSelectTool.id)
 							},
 						},
-					}
+					})
 				},
 			},
 			initialDeepLink,

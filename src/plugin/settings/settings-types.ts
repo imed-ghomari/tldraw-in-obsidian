@@ -117,6 +117,17 @@ export interface TldrawPluginSettings extends LegacyFileDestinationSettings {
 		 * When the laser tool is stopped, whether to keep the delay defined by `laserDelayMs`
 		 */
 		laserKeepDelayAfterStop?: boolean
+		/**
+		 * Orientation of the main toolbar, passed to tldraw's
+		 * `DefaultToolbar` orientation prop.
+		 */
+		toolbarOrientation?: 'horizontal' | 'vertical'
+		/**
+		 * Toolbar tool ids the user has hidden. Tools are removed through
+		 * tldraw's `tools` UI override, which also removes their keyboard
+		 * shortcuts. Undefined means no tools are hidden.
+		 */
+		disabledToolbarTools?: string[]
 	}
 	/**
 	 * Options that apply to the editor camera

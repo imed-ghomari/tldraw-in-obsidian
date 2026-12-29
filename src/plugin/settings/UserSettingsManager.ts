@@ -161,6 +161,32 @@ export default class UserSettingsManager {
 		await this.updateSettings(this.#settings)
 	}
 
+	async updateToolbarOrientation(toolbarOrientation: UserTldrawOptions['toolbarOrientation']) {
+		let tldrawOptions = this.#settings.tldrawOptions
+		if (toolbarOrientation === tldrawOptions?.toolbarOrientation) return
+		if (toolbarOrientation === undefined) {
+			delete tldrawOptions?.toolbarOrientation
+		} else {
+			if (!tldrawOptions) tldrawOptions = {}
+			tldrawOptions.toolbarOrientation = toolbarOrientation
+		}
+		this.#settings.tldrawOptions = Object.assign({}, tldrawOptions)
+		await this.updateSettings(this.#settings)
+	}
+
+	async updateToolbarToolEnabled(toolId: string, enabled: boolean) {
+		const disabledToolbarTools = this.#settings.tldrawOptions?.disabledToolbarTools ?? []
+		const isDisabled = disabledToolbarTools.includes(toolId)
+		if (enabled === !isDisabled) return
+		let tldrawOptions = this.#settings.tldrawOptions
+		if (!tldrawOptions) tldrawOptions = {}
+		tldrawOptions.disabledToolbarTools = enabled
+			? disabledToolbarTools.filter((id) => id !== toolId)
+			: [...disabledToolbarTools, toolId]
+		this.#settings.tldrawOptions = Object.assign({}, tldrawOptions)
+		await this.updateSettings(this.#settings)
+	}
+
 	async updateEditorWheelBehavior(wheelBehavior: UserTLCameraOptions['wheelBehavior']) {
 		let options = this.#settings.cameraOptions
 		if (wheelBehavior === options?.wheelBehavior) return
